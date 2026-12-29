@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Automobil/Automobil.csproj" Id="12111661-ea8c-47bb-8aea-cca690e7f2f2" />
   <Project Path="Direkcija_trke/Direkcija_trke.csproj" Id="48dc7a67-28a3-4622-aa06-cd54d9e632bc" />
   <Project Path="Garaza/Garaza.csproj" Id="0ae4de27-46f0-4284-b8ed-3486fd1de8fd" />
 </Solution>
