@@ -1,12 +1,71 @@
-﻿<Window x:Class="Garaza.MainWindow"
+﻿<Window x:Class="GarazaWPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Garaza"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+        Title="F1 Garaža (TCP/UDP)" Height="560" Width="860"
+        Background="#121218" Foreground="#EAEAEA">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#1E1E28" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="GARAŽA" FontSize="20" FontWeight="Bold" Foreground="#E10600" Margin="0,0,18,0" VerticalAlignment="Center"/>
+
+                <TextBlock Text="Dužina (km):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TxtDuzina" Width="70" Text="5.0" Margin="0,0,12,0" Padding="4"/>
+
+                <TextBlock Text="Osnovno vreme (s):" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="TxtOsnovnoVreme" Width="70" Text="80.0" Margin="0,0,12,0" Padding="4"/>
+
+                <Button x:Name="BtnPokreni" Content="Pokreni" Width="95" Padding="5" Click="BtnPokreni_Click"/>
+            </WrapPanel>
+        </Border>
+
+        <TextBlock x:Name="TxtStatus" Grid.Row="1" Text="Nije pokrenuto" Foreground="#A0A0B0" FontSize="13" Margin="0,0,0,8"/>
+
+        <Border x:Name="AlarmBanner" Grid.Row="2" Background="#4A1518" BorderBrush="#E10600" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,0,0,10" Visibility="Collapsed">
+            <TextBlock x:Name="TxtAlarm" Foreground="#FFD6D6" FontWeight="Bold" TextWrapping="Wrap"/>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#1E1E28" CornerRadius="8" Padding="12" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Povezani automobil:" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="CmbAuta" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Komponenta guma:" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="CmbGume" SelectedIndex="1" Margin="0,0,0,10">
+                        <ComboBoxItem Content="Meke (M)" Tag="M"/>
+                        <ComboBoxItem Content="Srednje (S)" Tag="S"/>
+                        <ComboBoxItem Content="Tvrde (T)" Tag="T"/>
+                    </ComboBox>
+
+                    <TextBlock Text="Gorivo (L):" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtGorivo" Text="100" Padding="4" Margin="0,0,0,10"/>
+
+                    <Button x:Name="BtnIzlazak" Content="Izlazak na stazu" IsEnabled="False" Click="BtnIzlazak_Click" Padding="6" Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Tempo vožnje:" Margin="0,0,0,6"/>
+                    <Button x:Name="BtnBrze" Content="Brže" IsEnabled="False" Click="BtnBrze_Click" Padding="5" Margin="0,0,0,5"/>
+                    <Button x:Name="BtnSrednje" Content="Srednje" IsEnabled="False" Click="BtnSrednje_Click" Padding="5" Margin="0,0,0,5"/>
+                    <Button x:Name="BtnSporije" Content="Sporije" IsEnabled="False" Click="BtnSporije_Click" Padding="5" Margin="0,0,0,14"/>
+
+                    <Button x:Name="BtnVrati" Content="Vrati u garažu" IsEnabled="False" Click="BtnVrati_Click" Padding="6"/>
+                </StackPanel>
+            </Border>
+
+            <GroupBox Grid.Column="1" Header="Mrežni log" Foreground="#EAEAEA" BorderBrush="#333344">
+                <ListBox x:Name="ListLog" Background="#181822" Foreground="#C0C0D0" BorderThickness="0" FontFamily="Consolas"/>
+            </GroupBox>
+        </Grid>
     </Grid>
 </Window>
